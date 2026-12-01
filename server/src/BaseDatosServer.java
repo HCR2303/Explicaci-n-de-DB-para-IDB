@@ -18,7 +18,7 @@ import java.util.Locale;
 /**
  * Servidor HTTP de la landing "Bases de Datos e IA" (HCRuiz).
  *
- * - Sirve los archivos estáticos de la carpeta /public.
+ * - Sirve los archivos estáticos de la raíz del proyecto (index.html, css, js).
  * - GET /api/search?q=...  Búsqueda semántica simulada sobre una base vectorial en memoria.
  * - GET /api/rag?q=...     Flujo RAG simulado: recuperación + contexto + respuesta.
  *
@@ -252,7 +252,7 @@ public class BaseDatosServer {
 
     public static void main(String[] args) throws IOException {
         int puerto = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
-        final Path raiz = Paths.get(args.length > 1 ? args[1] : "../public").toAbsolutePath().normalize();
+        final Path raiz = Paths.get(args.length > 1 ? args[1] : "..").toAbsolutePath().normalize();
 
         HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", puerto), 0);
 
