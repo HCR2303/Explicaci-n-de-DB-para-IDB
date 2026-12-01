@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bases de Datos e IA · HCRuiz</title>
+  <meta name="description" content="Guía interactiva sobre bases de datos relacionales, no relacionales y vectoriales, y su uso en asistentes de inteligencia artificial con RAG.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="fondo" aria-hidden="true">
+  <div class="aurora aurora--1"></div>
+  <div class="aurora aurora--2"></div>
+  <div class="aurora aurora--3"></div>
+  <div class="reticula"></div>
+</div>
+
+<nav class="nav">
+  <div class="contenedor">
+    <a class="nav__marca" href="#inicio">DB <span>HCRuiz</span></a>
+    <ul class="nav__enlaces">
+      <li><a href="#fundamentos">Fundamentos</a></li>
+      <li><a href="#relacional">Relacional</a></li>
+      <li><a href="#norelacional">No relacional</a></li>
+      <li><a href="#vectorial">Vectorial</a></li>
+      <li><a href="#comparativa">Comparativa</a></li>
+      <li><a href="#ia">IA y RAG</a></li>
+    </ul>
+  </div>
+  <div class="progreso" id="progreso"></div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="inicio">
+  <div class="contenedor">
+   <div>
+    <span class="hero__sobre">Guía para I+D Biológicos</span>
+    <h1>Cómo guardan y encuentran <span class="grad">información</span> las organizaciones</h1>
+    <p class="lead">Un recorrido por los tres grandes tipos de bases de datos —relacionales, no relacionales y vectoriales— y por la forma en que un asistente de inteligencia artificial las utiliza para responder con precisión.</p>
+    <div class="hero__acciones">
+      <a class="boton" href="#fundamentos">Comenzar el recorrido</a>
+      <a class="boton boton--claro" href="#ia">Ir al simulador RAG</a>
+    </div>
+   </div>
+   <div class="pila3d" id="pila3d" aria-label="Tres capas de datos: relacional, no relacional y vectorial">
+     <div class="pila3d__escena" id="pila3d-escena">
+       <div class="pila3d__capa pila3d__capa--rel"><div class="rejilla-mini"></div><span>Relacional</span></div>
+       <div class="pila3d__capa pila3d__capa--nosql"><div class="docs-mini"><i></i><i></i><i></i><i></i></div><span>No relacional</span></div>
+       <div class="pila3d__capa pila3d__capa--vec"><div class="puntos-mini" id="puntos-mini"></div><span>Vectorial</span></div>
+     </div>
+   </div>
+  </div>
+</header>
+<div class="cenefa"></div>
+
+<!-- ============ FUNDAMENTOS ============ -->
+<section class="seccion" id="fundamentos">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">I. Fundamentos</span>
+      <h2>¿Qué es una base de datos?</h2>
+      <p>Es un sistema organizado para <strong>guardar información de forma permanente</strong> y <strong>recuperarla rápidamente</strong> cuando se necesita. La diferencia entre los distintos tipos está en <em>cómo</em> organizan esa información y en <em>qué tipo de preguntas</em> responden mejor.</p>
+    </div>
+    <div class="rejilla rejilla--3">
+      <article class="tarjeta revelar">
+        <span class="icono">🗄️</span>
+        <h3>Relacional</h3>
+        <p class="analogia">Un archivero de hojas de cálculo conectadas entre sí.</p>
+        <p>Organiza los datos en tablas con columnas fijas. Ideal cuando la exactitud y la consistencia son críticas: facturación, inventarios, nómina.</p>
+      </article>
+      <article class="tarjeta tarjeta--olivo revelar">
+        <span class="icono">📁</span>
+        <h3>No relacional (NoSQL)</h3>
+        <p class="analogia">Un expediente donde cada carpeta puede contener documentos distintos.</p>
+        <p>Guarda información flexible, sin estructura rígida. Ideal para grandes volúmenes y datos que cambian de forma: perfiles, catálogos, historiales.</p>
+      </article>
+      <article class="tarjeta tarjeta--terracota revelar">
+        <span class="icono">🧭</span>
+        <h3>Vectorial</h3>
+        <p class="analogia">Un mapa donde las ideas parecidas se ubican cerca unas de otras.</p>
+        <p>Representa el <em>significado</em> de textos, imágenes o audios como coordenadas numéricas. Permite buscar por sentido, no por palabras exactas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RELACIONAL ============ -->
+<section class="seccion seccion--arena" id="relacional">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">II. Bases de datos relacionales</span>
+      <h2>Orden, reglas y relaciones</h2>
+      <p>Surgieron en los años setenta y siguen siendo el estándar de los sistemas empresariales (Oracle, SQL Server, PostgreSQL, MySQL). La información se divide en tablas temáticas que se <strong>relacionan</strong> mediante identificadores comunes, evitando repetir datos.</p>
+    </div>
+    <div class="rejilla rejilla--2">
+      <div class="revelar">
+        <ul class="lista-conceptos">
+          <li><strong>Tabla:</strong> agrupa un solo tipo de entidad (clientes, pedidos, productos).</li>
+          <li><strong>Fila (registro):</strong> un elemento concreto, por ejemplo, un cliente.</li>
+          <li><strong>Columna (campo):</strong> una característica con tipo definido: texto, fecha, número.</li>
+          <li><strong>Clave primaria ◆:</strong> identificador único de cada fila, como una CURP.</li>
+          <li><strong>Clave foránea ↗:</strong> referencia a la clave de otra tabla; es lo que crea la “relación”.</li>
+          <li><strong>SQL:</strong> el lenguaje estándar para consultar y modificar los datos.</li>
+        </ul>
+        <div class="nota"><p><strong>Pruebe:</strong> haga clic en cualquier fila de las tablas para ver con qué registros se relaciona.</p></div>
+        <pre class="sql" id="sql-ejemplo"><span class="c">-- ¿Qué compró Lucía Moreno?</span>
+<span class="k">SELECT</span> p.fecha, pr.nombre, p.cantidad
+<span class="k">FROM</span> Pedidos p
+<span class="k">JOIN</span> Productos pr <span class="k">ON</span> p.id_producto = pr.id
+<span class="k">WHERE</span> p.id_cliente = <span class="s">1</span>;</pre>
+      </div>
+      <div class="tablas revelar" id="tablas-relacionales"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NO RELACIONAL ============ -->
+<section class="seccion" id="norelacional">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">III. Bases de datos no relacionales</span>
+      <h2>Flexibilidad y escala</h2>
+      <p>Conocidas como <strong>NoSQL</strong> (“no solo SQL”), aparecieron con internet a gran escala. No exigen un formato rígido: cada registro puede tener campos distintos. Sacrifican parte de la rigidez de las relacionales a cambio de velocidad, flexibilidad y facilidad para crecer en muchos servidores.</p>
+    </div>
+    <div class="revelar">
+      <div class="pestanas" id="pestanas-nosql" role="tablist">
+        <button class="activa" data-tipo="documento" role="tab">Documentales</button>
+        <button data-tipo="clave" role="tab">Clave–valor</button>
+        <button data-tipo="grafo" role="tab">Grafos</button>
+        <button data-tipo="columnar" role="tab">Columnares</button>
+      </div>
+      <div class="panel-nosql" id="panel-nosql" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VECTORIAL ============ -->
+<section class="seccion seccion--arena" id="vectorial">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">IV. Bases de datos vectoriales</span>
+      <h2>Buscar por significado</h2>
+      <p>Un modelo de inteligencia artificial llamado <strong>modelo de embeddings</strong> convierte cada texto en una lista de números (un <strong>vector</strong>). Cada número indica cuánto se relaciona el texto con cierto concepto. Textos con significado parecido producen vectores parecidos y, por lo tanto, quedan <strong>cerca en el mapa</strong>, aunque no compartan palabras.</p>
+    </div>
+    <div class="rejilla rejilla--2">
+      <div class="revelar">
+        <ul class="lista-conceptos">
+          <li><strong>Embedding:</strong> la “huella de significado” de un texto, expresada en números. Los modelos reales usan cientos o miles de dimensiones; aquí usamos 6 para que sea comprensible.</li>
+          <li><strong>Similitud:</strong> se mide qué tan alineados están dos vectores (similitud coseno): 100 % es idéntico en sentido, 0 % es sin relación.</li>
+          <li><strong>Búsqueda semántica:</strong> se devuelven los documentos más cercanos a la pregunta.</li>
+        </ul>
+        <h3>Buscador semántico</h3>
+        <p>Escriba una pregunta con sus propias palabras. La base contiene ocho políticas internas de una empresa ficticia.</p>
+        <form class="buscador" id="form-busqueda">
+          <input id="q-busqueda" type="text" placeholder="Ej. ¿Me pagan el hotel si viajo por trabajo?" autocomplete="off">
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="sugerencias" id="sugerencias-busqueda">
+          <button type="button">Me enfermé, ¿cómo justifico mi falta?</button>
+          <button type="button">Quiero aprender inglés</button>
+          <button type="button">Olvidé mi clave del correo</button>
+          <button type="button">¿Cuántos días libres tengo?</button>
+        </div>
+        <div id="vector-consulta"></div>
+        <ul class="resultados" id="resultados-busqueda"></ul>
+        <p class="estado-api" id="estado-busqueda"></p>
+      </div>
+      <div class="mapa revelar">
+        <svg id="mapa-vectorial" viewBox="0 0 500 500" role="img" aria-label="Mapa de significados de los documentos"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARATIVA ============ -->
+<section class="seccion" id="comparativa">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">V. Comparativa</span>
+      <h2>¿Cuál conviene en cada caso?</h2>
+      <p>No compiten entre sí: las organizaciones modernas suelen combinarlas, asignando a cada una el problema que resuelve mejor.</p>
+    </div>
+    <div class="comparativa revelar">
+      <table>
+        <thead>
+          <tr><th></th><th>Relacional</th><th>No relacional</th><th>Vectorial</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>Estructura</th><td>Tablas con columnas fijas</td><td>Documentos, pares, grafos o columnas flexibles</td><td>Vectores numéricos + texto original</td></tr>
+          <tr><th>Tipo de pregunta</th><td>“¿Cuánto vendimos en marzo?”</td><td>“Muéstrame el perfil completo de este usuario”</td><td>“¿Qué documentos hablan de algo parecido?”</td></tr>
+          <tr><th>Fortaleza</th><td>Exactitud, integridad, transacciones</td><td>Velocidad, escala, flexibilidad</td><td>Comprensión del significado</td></tr>
+          <tr><th>Limitación</th><td>Cambiar la estructura es costoso</td><td>Menos garantías de consistencia entre datos</td><td>Resultados aproximados, no exactos</td></tr>
+          <tr><th>Ejemplos</th><td>PostgreSQL, Oracle, SQL Server</td><td>MongoDB, Redis, Neo4j, Cassandra</td><td>Pinecone, Weaviate, Milvus, pgvector</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IA Y RAG ============ -->
+<section class="seccion seccion--egeo" id="ia">
+  <div class="contenedor">
+    <div class="seccion__cabecera revelar">
+      <span class="num">VI. Inteligencia artificial</span>
+      <h2>Cómo las usa un asistente de IA</h2>
+      <p>Un modelo de lenguaje sabe expresarse, pero <strong>no conoce los datos de su organización</strong> ni la información posterior a su entrenamiento. La técnica <strong>RAG</strong> (<em>Retrieval-Augmented Generation</em>, generación aumentada por recuperación) resuelve esto: antes de responder, el asistente <strong>busca</strong> la información pertinente y la usa como fuente.</p>
+    </div>
+    <div class="rejilla rejilla--3 usos">
+      <article class="tarjeta revelar">
+        <h3>Relacional → datos exactos</h3>
+        <p>El asistente consulta cifras oficiales: saldos, fechas, inventarios. Aquí no se admite aproximación.</p>
+        <p class="ejemplo">“Le quedan 7 días de vacaciones.”</p>
+      </article>
+      <article class="tarjeta revelar">
+        <h3>No relacional → memoria y contexto</h3>
+        <p>Guarda el historial de conversaciones, preferencias del usuario y registros de uso, que cambian de forma constantemente.</p>
+        <p class="ejemplo">“Como comentó la semana pasada…”</p>
+      </article>
+      <article class="tarjeta revelar">
+        <h3>Vectorial → conocimiento</h3>
+        <p>Almacena manuales, políticas y documentos convertidos en vectores, para encontrar los fragmentos relevantes a cada pregunta.</p>
+        <p class="ejemplo">“Según la política de viajes…”</p>
+      </article>
+    </div>
+
+    <div class="simulador revelar">
+      <h3>Simulador RAG paso a paso</h3>
+      <p>Formule una pregunta y observe cómo el asistente recupera información de la base vectorial antes de generar su respuesta.</p>
+      <form class="buscador" id="form-rag">
+        <input id="q-rag" type="text" value="¿Puedo trabajar desde casa?" autocomplete="off">
+        <button class="boton" type="submit" id="btn-rag">Preguntar al asistente</button>
+      </form>
+      <div class="sugerencias" id="sugerencias-rag">
+        <button type="button">¿Cómo pido un reembolso de comida?</button>
+        <button type="button">¿El seguro cubre el hospital?</button>
+        <button type="button">¿Cuál es el menú del comedor?</button>
+      </div>
+      <ol class="pasos-rag" id="pasos-rag">
+        <li><h4>Pregunta del usuario</h4><div class="detalle">Esperando una pregunta…</div></li>
+        <li><h4>Conversión a vector (embedding)</h4><div class="detalle">La pregunta se traduce a la misma “huella de significado” que los documentos.</div></li>
+        <li><h4>Recuperación en la base vectorial</h4><div class="detalle">Se localizan los fragmentos más cercanos en significado.</div></li>
+        <li><h4>Aumento del contexto</h4><div class="detalle">Los fragmentos se agregan a las instrucciones que recibe el modelo de lenguaje.</div></li>
+        <li><h4>Generación de la respuesta</h4><div class="detalle">El modelo redacta la respuesta citando sus fuentes.</div></li>
+      </ol>
+      <p class="estado-api" id="estado-rag"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCLUSIÓN ============ -->
+<section class="seccion">
+  <div class="contenedor conclusion revelar">
+    <span class="num">Conclusión</span>
+    <blockquote>La base relacional aporta la exactitud, la no relacional la flexibilidad y la vectorial la comprensión. Un asistente de IA confiable es aquel que sabe a cuál preguntar.</blockquote>
+    <p>RAG reduce las respuestas inventadas, permite actualizar el conocimiento sin reentrenar el modelo y hace posible citar la fuente de cada afirmación. La calidad de las respuestas, por tanto, depende directamente de la calidad y organización de los datos.</p>
+    <a class="boton" href="#inicio">Volver al inicio</a>
+  </div>
+</section>
+
+<div class="cenefa"></div>
+<footer class="pie">
+  <div class="contenedor">
+    <span><strong>DB HCRuiz</strong> · Bases de datos e inteligencia artificial</span>
+    <span>Java · JavaScript · HTML · SASS</span>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

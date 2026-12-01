@@ -1,0 +1,872 @@
+// =====================================================================
+//  Bases de Datos e IA — HCRuiz
+//  Estilo futurista: glassmorphism + capas tridimensionales
+// =====================================================================
+
+// ---------- Paleta ----------
+$noche:      #05070F;   // fondo profundo
+$abismo:     #0B1024;
+$cian:       #22D3EE;
+$violeta:    #8B5CF6;
+$magenta:    #EC4899;
+$menta:      #34D399;
+$ambar:      #FBBF24;
+$texto:      #E6EAF5;
+$texto-suave:#9AA3BD;
+$linea:      rgba(255, 255, 255, .10);
+
+$display: "Space Grotesk", "Segoe UI", sans-serif;
+$sans:    "Inter", "Segoe UI", Arial, sans-serif;
+$mono:    "JetBrains Mono", Consolas, monospace;
+
+$radio: 20px;
+$ancho: 1160px;
+$degradado: linear-gradient(120deg, $cian, $violeta 55%, $magenta);
+
+// ---------- Mixins ----------
+@mixin vidrio($opacidad: .06, $desenfoque: 18px) {
+  background: linear-gradient(145deg, rgba(255, 255, 255, $opacidad + .03), rgba(255, 255, 255, $opacidad - .03));
+  border: 1px solid $linea;
+  backdrop-filter: blur($desenfoque) saturate(140%);
+  -webkit-backdrop-filter: blur($desenfoque) saturate(140%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 20px 50px rgba(0, 0, 0, .35);
+}
+
+@mixin texto-degradado {
+  background: $degradado;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@mixin movil {
+  @media (max-width: 760px) { @content; }
+}
+
+@mixin etiqueta($color) {
+  display: inline-block;
+  padding: .3rem .85rem;
+  border-radius: 999px;
+  font: 600 .72rem $mono;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: $color;
+  background: rgba($color, .10);
+  border: 1px solid rgba($color, .35);
+  box-shadow: 0 0 18px rgba($color, .25);
+}
+
+// ---------- Base ----------
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: $sans;
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: $texto;
+  background: $noche;
+  overflow-x: hidden;
+}
+
+// Fondo animado: auroras + retícula en perspectiva
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  .aurora {
+    position: absolute;
+    width: 60vmax;
+    height: 60vmax;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .28;
+    animation: flotar 22s ease-in-out infinite alternate;
+    &--1 { background: $violeta; top: -20vmax; left: -15vmax; }
+    &--2 { background: $cian; bottom: -25vmax; right: -15vmax; animation-delay: -8s; }
+    &--3 { background: $magenta; top: 35%; left: 45%; width: 35vmax; height: 35vmax; opacity: .14; animation-delay: -14s; }
+  }
+
+  .reticula {
+    position: absolute;
+    left: -50%;
+    right: -50%;
+    bottom: -10%;
+    height: 60%;
+    background-image:
+      linear-gradient(rgba($cian, .14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($cian, .14) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(500px) rotateX(62deg);
+    transform-origin: bottom;
+    mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+    animation: avanzar 6s linear infinite;
+  }
+}
+
+@keyframes flotar {
+  to { transform: translate(8vmax, 6vmax) scale(1.15); }
+}
+@keyframes avanzar {
+  to { background-position: 0 60px, 0 0; }
+}
+
+h1, h2, h3, h4 {
+  font-family: $display;
+  color: #fff;
+  line-height: 1.12;
+  margin: 0 0 .6em;
+  letter-spacing: -.02em;
+}
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.2rem); font-weight: 700; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+
+.grad { @include texto-degradado; }
+
+p { margin: 0 0 1em; color: $texto-suave; }
+strong { color: $texto; }
+em { color: $cian; font-style: normal; }
+
+code, pre { font-family: $mono; font-size: .84rem; }
+
+::selection { background: rgba($violeta, .5); color: #fff; }
+
+.contenedor {
+  max-width: $ancho;
+  margin: 0 auto;
+  padding: 0 24px;
+  @include movil { padding: 0 16px; }
+}
+
+// Línea luminosa separadora
+.cenefa {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, $cian, $violeta, $magenta, transparent);
+  box-shadow: 0 0 16px rgba($cian, .6);
+}
+
+// ---------- Navegación ----------
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba($noche, .55);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid $linea;
+
+  .contenedor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 66px;
+  }
+
+  &__marca {
+    font: 700 1.2rem $display;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: .02em;
+    span { @include texto-degradado; }
+  }
+
+  &__enlaces {
+    display: flex;
+    gap: .3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    @include movil { display: none; }
+
+    a {
+      color: $texto-suave;
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 500;
+      padding: .4rem .85rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all .25s;
+      &:hover, &.activo {
+        color: #fff;
+        background: rgba(255, 255, 255, .06);
+        border-color: $linea;
+        box-shadow: 0 0 14px rgba($cian, .2);
+      }
+    }
+  }
+}
+
+.progreso {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 0;
+  background: $degradado;
+  box-shadow: 0 0 10px $cian;
+}
+
+// ---------- Hero ----------
+.hero {
+  position: relative;
+  padding: 100px 0 110px;
+  overflow: hidden;
+
+  .contenedor {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    @include movil { grid-template-columns: 1fr; }
+  }
+
+  &__sobre { @include etiqueta($cian); margin-bottom: 1.4rem; }
+
+  p.lead {
+    font-size: 1.15rem;
+    max-width: 600px;
+  }
+
+  &__acciones { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+}
+
+// Pila 3D de capas de vidrio (relacional / NoSQL / vectorial)
+.pila3d {
+  position: relative;
+  height: 420px;
+  perspective: 1200px;
+  @include movil { height: 340px; }
+
+  &__escena {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(58deg) rotateZ(-38deg);
+    transition: transform .3s ease-out;
+  }
+
+  &__capa {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 250px;
+    height: 250px;
+    margin: -125px 0 0 -125px;
+    border-radius: 24px;
+    @include vidrio(.07, 6px);
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .4s;
+    animation: respirar 6s ease-in-out infinite;
+
+    @for $i from 1 through 3 {
+      &:nth-child(#{$i}) {
+        --z: #{($i - 1) * 70px};
+        transform: translateZ(var(--z));
+        animation-delay: #{-$i * 1.2}s;
+      }
+    }
+
+    &--rel { border-color: rgba($cian, .55);    box-shadow: 0 0 40px rgba($cian, .25), inset 0 0 30px rgba($cian, .12); }
+    &--nosql { border-color: rgba($violeta, .55); box-shadow: 0 0 40px rgba($violeta, .25), inset 0 0 30px rgba($violeta, .12); }
+    &--vec { border-color: rgba($magenta, .55); box-shadow: 0 0 40px rgba($magenta, .25), inset 0 0 30px rgba($magenta, .12); }
+
+    span {
+      position: absolute;
+      left: 18px;
+      bottom: 14px;
+      font: 600 .72rem $mono;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+  }
+
+  // Decoración interna de cada capa
+  .rejilla-mini {
+    position: absolute;
+    inset: 26px 26px 44px;
+    background-image:
+      linear-gradient(rgba($cian, .45) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($cian, .45) 1px, transparent 1px);
+    background-size: 100% 33.3%, 33.3% 100%;
+    border: 1px solid rgba($cian, .45);
+    border-radius: 6px;
+  }
+  .docs-mini {
+    position: absolute;
+    inset: 26px 26px 44px;
+    i {
+      position: absolute;
+      width: 46px;
+      height: 58px;
+      border-radius: 6px;
+      border: 1px solid rgba($violeta, .7);
+      background: rgba($violeta, .15);
+      &:nth-child(1) { left: 8%;  top: 10%; }
+      &:nth-child(2) { left: 40%; top: 30%; }
+      &:nth-child(3) { left: 70%; top: 6%; }
+      &:nth-child(4) { left: 22%; top: 58%; }
+    }
+  }
+  .puntos-mini {
+    position: absolute;
+    inset: 26px 26px 44px;
+    i {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: $magenta;
+      box-shadow: 0 0 12px $magenta;
+    }
+  }
+
+  &:hover .pila3d__capa {
+    @for $i from 1 through 3 {
+      &:nth-child(#{$i}) { transform: translateZ(#{($i - 1) * 120px}); }
+    }
+  }
+}
+
+@keyframes respirar {
+  50% { filter: brightness(1.25); }
+}
+
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .85rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: $degradado;
+  color: #fff;
+  font: 600 .92rem $sans;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba($violeta, .4);
+  transition: transform .2s, box-shadow .2s, filter .2s;
+
+  &:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba($cian, .45); filter: brightness(1.1); }
+  &:disabled { opacity: .45; cursor: wait; transform: none; }
+
+  &--claro {
+    background: rgba(255, 255, 255, .05);
+    border-color: rgba(255, 255, 255, .18);
+    backdrop-filter: blur(10px);
+    box-shadow: none;
+    &:hover { background: rgba(255, 255, 255, .1); box-shadow: 0 0 24px rgba($cian, .25); }
+  }
+}
+
+// ---------- Secciones ----------
+.seccion {
+  position: relative;
+  padding: 110px 0;
+  @include movil { padding: 70px 0; }
+
+  &--arena { background: linear-gradient(180deg, transparent, rgba($abismo, .65) 20%, rgba($abismo, .65) 80%, transparent); }
+  &--egeo  { background: linear-gradient(180deg, transparent, rgba($violeta, .07) 30%, rgba($cian, .05) 80%, transparent); }
+
+  &__cabecera {
+    max-width: 780px;
+    margin-bottom: 3.2rem;
+    .num { @include etiqueta($violeta); margin-bottom: 1rem; }
+  }
+}
+
+.revelar {
+  opacity: 0;
+  transform: translateY(30px) scale(.98);
+  filter: blur(6px);
+  transition: opacity .8s ease, transform .8s ease, filter .8s ease;
+  &.visible { opacity: 1; transform: none; filter: none; }
+}
+
+// ---------- Rejillas y tarjetas ----------
+.rejilla {
+  display: grid;
+  gap: 1.6rem;
+  &--3 { grid-template-columns: repeat(3, 1fr); }
+  &--2 { grid-template-columns: repeat(2, 1fr); align-items: start; }
+  @include movil { &--3, &--2 { grid-template-columns: 1fr; } }
+}
+
+// Tarjeta de vidrio con inclinación 3D (controlada desde JS)
+.tarjeta {
+  --acento: #{$cian};
+  position: relative;
+  padding: 2rem;
+  border-radius: $radio;
+  @include vidrio;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .2s ease-out, border-color .3s;
+
+  // brillo que sigue al cursor
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .10), transparent 45%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+  }
+  // línea de acento superior
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 2rem;
+    right: 2rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--acento), transparent);
+    box-shadow: 0 0 14px var(--acento);
+  }
+  &:hover { border-color: rgba(255, 255, 255, .22); &::before { opacity: 1; } }
+
+  &--terracota { --acento: #{$magenta}; }
+  &--olivo     { --acento: #{$violeta}; }
+  &--ocre      { --acento: #{$ambar}; }
+
+  > * { transform: translateZ(30px); }
+
+  .icono {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .06);
+    border: 1px solid $linea;
+    box-shadow: 0 0 24px color-mix(in srgb, var(--acento) 35%, transparent);
+  }
+  .analogia {
+    font-family: $display;
+    font-size: 1.05rem;
+    color: var(--acento);
+  }
+}
+
+.nota {
+  border-left: 2px solid $cian;
+  background: rgba($cian, .07);
+  padding: 1rem 1.3rem;
+  border-radius: 0 14px 14px 0;
+  margin: 1.5rem 0;
+  box-shadow: -6px 0 20px -8px rgba($cian, .6);
+  p { margin: 0; color: $texto; }
+}
+
+.lista-conceptos {
+  list-style: none;
+  padding: 0;
+  margin: 1.2rem 0;
+  li {
+    position: relative;
+    padding: .75rem 0 .75rem 1.4rem;
+    border-bottom: 1px solid $linea;
+    color: $texto-suave;
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.35rem;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: $cian;
+      box-shadow: 0 0 10px $cian;
+      transform: rotate(45deg);
+    }
+    strong { color: #fff; }
+  }
+}
+
+// ---------- Relacional: tablas en capas 3D ----------
+.tablas {
+  display: grid;
+  gap: 1.2rem;
+  perspective: 1400px;
+}
+
+.tabla-bd {
+  @include vidrio(.05);
+  border-radius: 16px;
+  overflow-x: auto;
+  transform: rotateY(-8deg) rotateX(4deg);
+  transform-origin: left center;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+  &:nth-child(2) { transform: rotateY(-8deg) rotateX(4deg) translateZ(-30px) translateX(18px); }
+  &:nth-child(3) { transform: rotateY(-8deg) rotateX(4deg) translateZ(-60px) translateX(36px); }
+  &:hover { transform: none; }
+  @include movil { &, &:nth-child(2), &:nth-child(3) { transform: none; } }
+
+  caption {
+    text-align: left;
+    padding: .8rem 1.1rem;
+    font: 600 .95rem $mono;
+    letter-spacing: .08em;
+    color: $cian;
+    background: rgba($cian, .06);
+    border-bottom: 1px solid $linea;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: .55rem 1.1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, .05); white-space: nowrap; }
+  td { color: $texto; }
+  th { font: 500 .7rem $mono; letter-spacing: .08em; text-transform: uppercase; color: $texto-suave; }
+  th.pk::after { content: " ◆"; color: $ambar; }
+  th.fk::after { content: " ↗"; color: $magenta; }
+  tbody tr { cursor: pointer; transition: background .2s; }
+  tbody tr:hover { background: rgba(255, 255, 255, .05); }
+  tr.resaltado { background: rgba($magenta, .16) !important; }
+  tr.resaltado td:first-child { box-shadow: inset 3px 0 0 $magenta, inset 14px 0 20px -12px $magenta; }
+}
+
+.sql, .panel-nosql pre, .pasos-rag li pre {
+  background: rgba(0, 0, 0, .45);
+  border: 1px solid $linea;
+  color: #CFE7FF;
+  border-radius: 14px;
+  box-shadow: inset 0 0 30px rgba($cian, .05);
+}
+
+.sql {
+  padding: 1.1rem 1.3rem;
+  overflow-x: auto;
+  margin: 1.2rem 0 0;
+  line-height: 1.6;
+  .k { color: $violeta; font-weight: 600; }
+  .s { color: $menta; }
+  .c { color: #5E6785; font-style: italic; }
+}
+
+// ---------- No relacional ----------
+.pestanas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding: .35rem;
+  margin-bottom: 1.2rem;
+  border-radius: 999px;
+  @include vidrio(.04, 12px);
+
+  button {
+    font: 600 .86rem $sans;
+    padding: .55rem 1.15rem;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: $texto-suave;
+    cursor: pointer;
+    transition: all .25s;
+    &:hover { color: #fff; }
+    &.activa { background: $degradado; color: #fff; box-shadow: 0 4px 18px rgba($violeta, .45); }
+  }
+}
+
+.panel-nosql {
+  position: relative;
+  border-radius: $radio;
+  @include vidrio;
+  padding: 1.8rem;
+  min-height: 300px;
+  animation: aparecer .5s ease;
+  pre { padding: 1rem 1.2rem; overflow-x: auto; margin: 1rem 0 0; }
+
+  // capas "fantasma" detrás, efecto de profundidad
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    height: 100%;
+    border-radius: $radio;
+    border: 1px solid $linea;
+    background: rgba(255, 255, 255, .02);
+    z-index: -1;
+  }
+  &::before { top: 12px; transform: scale(.97); }
+  &::after  { top: 24px; left: 8%; right: 8%; opacity: .6; }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px) rotateX(8deg); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ---------- Vectorial ----------
+.buscador {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+
+  input {
+    flex: 1;
+    min-width: 220px;
+    padding: .9rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .15);
+    font: 1rem $sans;
+    color: #fff;
+    background: rgba(255, 255, 255, .05);
+    backdrop-filter: blur(10px);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    &::placeholder { color: #5E6785; }
+    &:focus { border-color: $cian; box-shadow: 0 0 0 4px rgba($cian, .15), 0 0 24px rgba($cian, .25); }
+  }
+}
+
+.sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: 1.4rem;
+  button {
+    font: .8rem $sans;
+    padding: .38rem .85rem;
+    border-radius: 999px;
+    border: 1px solid rgba($cian, .3);
+    background: rgba($cian, .05);
+    color: $cian;
+    cursor: pointer;
+    transition: all .2s;
+    &:hover { background: rgba($cian, .15); box-shadow: 0 0 14px rgba($cian, .3); }
+  }
+}
+
+.mapa {
+  position: sticky;
+  top: 90px;
+  border-radius: $radio;
+  @include vidrio(.04);
+  padding: .6rem;
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .2s ease-out;
+  svg { width: 100%; height: auto; display: block; }
+
+  .eje-concepto { font: 500 11px $mono; fill: $texto-suave; letter-spacing: .05em; }
+  .doc circle { fill: $cian; stroke: rgba(255, 255, 255, .5); stroke-width: 1.5; filter: drop-shadow(0 0 5px $cian); transition: all .5s ease; }
+  .doc text { font: 11px $mono; fill: $texto; }
+  .doc.top circle { fill: $magenta; filter: drop-shadow(0 0 8px $magenta); }
+  .consulta circle { fill: $ambar; stroke: #fff; stroke-width: 1.5; filter: drop-shadow(0 0 10px $ambar); animation: pulso 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .linea { stroke: $magenta; stroke-width: 1.5; stroke-dasharray: 4 4; animation: flujo 1s linear infinite; }
+}
+
+@keyframes pulso { 50% { transform: scale(1.25); } }
+@keyframes flujo { to { stroke-dashoffset: -16; } }
+
+.resultados {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    border-radius: 16px;
+    @include vidrio(.05, 10px);
+    padding: .95rem 1.15rem;
+    margin-bottom: .7rem;
+    animation: aparecer .5s ease both;
+    h4 { margin: 0 0 .25rem; font-size: .98rem; }
+    p { margin: 0; font-size: .86rem; }
+  }
+
+  .barra {
+    height: 4px;
+    background: rgba(255, 255, 255, .08);
+    border-radius: 3px;
+    margin-top: .6rem;
+    overflow: hidden;
+    span { display: block; height: 100%; background: $degradado; box-shadow: 0 0 10px $cian; transition: width .6s ease; }
+  }
+
+  .pct { float: right; font: 700 .9rem $mono; color: $magenta; }
+}
+
+.vector-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin: .6rem 0 1rem;
+  span {
+    font: .74rem $mono;
+    padding: .28rem .6rem;
+    border-radius: 8px;
+    background: rgba($violeta, .12);
+    border: 1px solid rgba($violeta, .3);
+    color: #D7CCFF;
+  }
+}
+
+// ---------- Comparativa ----------
+.comparativa {
+  border-radius: $radio;
+  @include vidrio;
+  overflow-x: auto;
+  table { width: 100%; border-collapse: collapse; min-width: 680px; }
+  th, td { padding: 1.05rem 1.2rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, .06); vertical-align: top; font-size: .92rem; color: $texto-suave; }
+  thead th { font: 600 1.05rem $display; color: #fff; background: rgba(255, 255, 255, .03); }
+  thead th:nth-child(2) { color: $cian; }
+  thead th:nth-child(3) { color: $violeta; }
+  thead th:nth-child(4) { color: $magenta; }
+  tbody th { color: #fff; width: 22%; font-weight: 600; }
+  tbody tr { transition: background .2s; &:hover { background: rgba(255, 255, 255, .03); } }
+}
+
+// ---------- RAG ----------
+.usos {
+  .tarjeta h3 { @include texto-degradado; }
+  .ejemplo { font-family: $mono; font-size: .9rem; color: $menta; }
+}
+
+.simulador {
+  position: relative;
+  border-radius: 26px;
+  @include vidrio(.05);
+  padding: 2.2rem;
+  margin-top: 3.5rem;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: $degradado;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: .6;
+    pointer-events: none;
+  }
+}
+
+.pasos-rag {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+  counter-reset: paso;
+  position: relative;
+
+  // línea de "circuito" vertical
+  &::before {
+    content: "";
+    position: absolute;
+    left: 31px;
+    top: 20px;
+    bottom: 20px;
+    width: 1px;
+    background: linear-gradient($cian, $violeta, $magenta);
+    opacity: .4;
+  }
+
+  li {
+    position: relative;
+    padding: 1rem 1.1rem 1rem 4rem;
+    margin-bottom: .8rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid $linea;
+    opacity: .35;
+    transform: translateX(0) translateZ(0);
+    transition: opacity .4s, border-color .4s, box-shadow .4s, transform .4s;
+    counter-increment: paso;
+
+    &::before {
+      content: counter(paso);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: $abismo;
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: $texto-suave;
+      font: 700 .85rem $mono;
+      display: grid;
+      place-items: center;
+      transition: all .4s;
+    }
+
+    &.activo {
+      opacity: 1;
+      border-color: rgba($cian, .6);
+      box-shadow: 0 0 30px rgba($cian, .2), inset 0 0 20px rgba($cian, .06);
+      transform: translateX(6px);
+      &::before { background: $cian; color: $noche; box-shadow: 0 0 16px $cian; border-color: $cian; }
+    }
+    &.hecho {
+      opacity: 1;
+      &::before { background: rgba($menta, .15); border-color: $menta; color: $menta; content: "✓"; }
+    }
+
+    h4 { margin: 0 0 .3rem; font-size: .98rem; }
+    .detalle { font-size: .88rem; color: $texto-suave; }
+    pre { white-space: pre-wrap; padding: .8rem 1rem; margin: .5rem 0 0; }
+  }
+}
+
+.respuesta-ia {
+  margin-top: .5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba($menta, .12), rgba($cian, .06));
+  border: 1px solid rgba($menta, .35);
+  color: $texto;
+  font-size: .95rem;
+  box-shadow: 0 0 24px rgba($menta, .15);
+}
+
+.estado-api {
+  font: .76rem $mono;
+  margin-top: .8rem;
+  color: $texto-suave;
+  &::before { content: "● "; color: $menta; text-shadow: 0 0 8px $menta; }
+  &.local::before { color: $ambar; text-shadow: 0 0 8px $ambar; }
+}
+
+// ---------- Conclusión y pie ----------
+.conclusion {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+  .num { @include etiqueta($magenta); margin-bottom: 1.4rem; }
+  blockquote {
+    font: 600 clamp(1.4rem, 2.6vw, 1.9rem) / 1.35 $display;
+    margin: 0 0 1.5rem;
+    @include texto-degradado;
+  }
+}
+
+.pie {
+  background: rgba(0, 0, 0, .4);
+  backdrop-filter: blur(10px);
+  color: $texto-suave;
+  padding: 2rem 0;
+  font: .8rem $mono;
+  .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  strong { @include texto-degradado; font: 700 1rem $display; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
